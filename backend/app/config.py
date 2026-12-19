@@ -13,6 +13,12 @@ class Settings(BaseSettings):
     llm_base_url: str = "https://api.openai.com/v1"
     llm_model: str = "gpt-4o-mini"
 
+    embedding_model: str = "BAAI/bge-small-en-v1.5"   # small, runs on CPU, 384 numbers per text
+    embeddings_enabled: bool = True
+
+    max_attempts: int = 3          # a failed document can be reprocessed up to this many times
+    stale_after_minutes: int = 30  # a "processing" job older than this is assumed crashed
+
     api_key: str = ""  # empty = no API key required (local development)
     cors_origins: str = "http://localhost:5173"
 
