@@ -26,6 +26,7 @@ services:
     volumes:
       - storage:/data/storage
       - models:/models
+      - ./eval:/eval                 # evaluation scripts and dataset
     depends_on:
       db:
         condition: service_healthy

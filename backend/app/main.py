@@ -18,7 +18,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Document Intelligence API", version="0.5.0", lifespan=lifespan)
+app = FastAPI(title="Document Intelligence API", version="1.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","),
                    allow_methods=["*"], allow_headers=["*"])
 app.include_router(router)
